@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tapicería Premium | Diseño & Restauración</title>
+    <!-- Favicon / FontAwesome mock implementation -->
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <!-- MP SDK -->
+    <script src="https://sdk.mercadopago.com/js/v2"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="#" class="logo">LUXE TAPICERÍA</a>
+        <div class="nav-links">
+            <a href="#services">Servicios</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#products">Colección</a>
+            <a href="#contact">Contacto</a>
+            <button class="cart-btn" onclick="toggleCart()">
+                Carrito
+                <span class="cart-badge" id="cart-count">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Overlay & Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Mi Carrito</h2>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Items rendered via JS -->
+            <p style="color:var(--text-secondary);text-align:center;margin-top:2rem;">El carrito está vacío</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="btn-primary checkout-btn" onclick="processCheckout()">Finalizar Compra (MercadoPago)</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Arte en cada puntada</h1>
+            <p>Elevamos el confort de tu hogar con restauración de autor y muebles de diseño exclusivo.</p>
+            <a href="#portfolio" class="btn-primary">Ver Obras</a>
+        </div>
+    </header>
+
+    <!-- Servicios -->
+    <section id="services" class="services">
+        <h2>Experiencia & Artesanía</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Renovación Integral</h3>
+                <p>Tapizado completo de sofás con telas importadas antimanchas y resortes de alta densidad.</p>
+            </div>
+            <div class="service-card">
+                <h3>Muebles a Medida</h3>
+                <p>Diseño y fabricación desde cero. Sillones, respaldos y puff personalizados.</p>
+            </div>
+            <div class="service-card">
+                <h3>Restauración Clásica</h3>
+                <p>Tratamiento de maderas, lustrado y conservación de técnicas tradicionales (Luis XV, etc).</p>
+            </div>
+            <div class="service-card">
+                <h3>Cortinados Premium</h3>
+                <p>Asesoramiento, confección e instalación de cortinas a medida para cada ambiente.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="portfolio">
+        <h2>Obras Recientes</h2>
+        <div id="portfolio-grid" class="portfolio-grid">
+            <div th:if="${portfolioItems.empty}" class="loading">No hay trabajos en el portfolio</div>
+            <div th:each="item : ${portfolioItems}" class="portfolio-item">
+                <img th:if="${item.imageUrls != null and not item.imageUrls.empty}" th:src="${item.imageUrls[0]}" th:alt="${item.title}">
+                <div class="portfolio-info">
+                    <h3 th:text="${item.title}">Título</h3>
+                    <p th:text="${item.description}">Descripción</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section id="products" class="products">
+        <h2>Colección Exclusiva</h2>
+        <div id="products-grid" class="products-grid">
+            <div th:if="${products.empty}" class="loading">No hay productos disponibles</div>
+            <div th:each="product : ${products}" class="product-card" th:data-id="${product.id}">
+                <img th:src="${product.imageUrl}" th:alt="${product.name}" onerror="this.src='https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?q=80&w=800&auto=format&fit=crop'">
+                <div class="product-info">
+                    <h3 th:text="${product.name}">Producto</h3>
+                    <p class="desc" th:text="${product.description}">Descripción del producto...</p>
+                    <p class="price" th:text="'$' + ${product.price}">$0.00</p>
+                    <button class="add-cart-btn" 
+                            th:attr="onclick=|addToCart(${product.id}, '${product.name}', ${product.price}, '${product.imageUrl}')|">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contact" class="contact">
+        <h2>Creemos algo único</h2>
+        <form id="contact-form" class="contact-form" th:action="@{/api/contact}" method="post">
+            <input type="text" name="name" placeholder="Tu nombre y apellido" required>
+            <input type="email" name="email" placeholder="Tu correo electrónico" required>
+            <input type="tel" name="phone" placeholder="Tu número de teléfono">
+            <textarea name="message" placeholder="Contanos tu idea o consulta..." required></textarea>
+            <button type="submit" class="btn-primary" style="width:100%">Enviar Consulta</button>
+        </form>
+        <div id="contact-message" class="form-message" style="text-align:center; padding-top:1rem; color:var(--primary)"></div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Luxe Tapicería. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script th:src="@{/js/api.js}"></script>
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

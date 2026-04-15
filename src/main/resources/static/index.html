@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tapicería | Servicios Profesionales</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Tapicería Profesional</h1>
+            <p>Transformamos tus muebles con calidad y estilo</p>
+            <a href="#contact" class="btn-primary">Solicitar Presupuesto</a>
+        </div>
+    </header>
+
+    <!-- Servicios -->
+    <section id="services" class="services">
+        <h2>Nuestros Servicios</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Tapizado de Sillas</h3>
+                <p>Renová tus sillas con telas de primera calidad</p>
+            </div>
+            <div class="service-card">
+                <h3>Tapizado de Sofás</h3>
+                <p>Transformamos tu sofá como nuevo</p>
+            </div>
+            <div class="service-card">
+                <h3>Cortinas a Medida</h3>
+                <p>Cortinas personalizadas para tu hogar</p>
+            </div>
+            <div class="service-card">
+                <h3>Restauración</h3>
+                <p>Restauración de muebles antiguos</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="portfolio">
+        <h2>Nuestro Trabajo</h2>
+        <div id="portfolio-grid" class="portfolio-grid">
+            <p class="loading">Cargando...</p>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section id="products" class="products">
+        <h2>Catálogo de Productos</h2>
+        <div id="products-grid" class="products-grid">
+            <p class="loading">Cargando...</p>
+        </div>
+    </section>
+
+    <!-- Modal producto -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-product-detail"></div>
+        </div>
+    </div>
+
+    <!-- Contacto -->
+    <section id="contact" class="contact">
+        <h2>Contactanos</h2>
+        <form id="contact-form" class="contact-form">
+            <input type="text" name="name" placeholder="Tu nombre" required>
+            <input type="email" name="email" placeholder="Tu email" required>
+            <input type="tel" name="phone" placeholder="Tu teléfono">
+            <textarea name="message" placeholder="Tu mensaje" required></textarea>
+            <button type="submit" class="btn-primary">Enviar</button>
+        </form>
+        <div id="contact-message" class="form-message"></div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Tapicería - Todos los derechos reservados</p>
+    </footer>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

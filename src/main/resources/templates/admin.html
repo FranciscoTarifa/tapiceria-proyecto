@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración | Luxe Tapicería</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body style="background-color: var(--bg-dark);">
+
+<div class="admin-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="sidebar-logo">LUXE ADMIN</h2>
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#products">Gestión de Productos</a>
+            <a href="#portfolio">Gestión de Portfolio</a>
+            <a href="#messages">Mensajes de Contacto</a>
+            <a href="#orders">Pedidos (MercadoPago)</a>
+            <form th:action="@{/api/auth/logout}" method="post" style="margin-top: 3rem;">
+                <button type="submit" class="btn-primary" style="padding: 0.5rem 1rem; width: 100%;">Cerrar Sesión</button>
+            </form>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-content">
+        <h1 style="margin-bottom: 2rem; color: var(--text-primary); font-family: 'Outfit', sans-serif;">Panel de Control</h1>
+
+        <div id="dashboard" class="admin-card">
+            <h3>Resumen del Sistema</h3>
+            <p style="margin-top: 1rem; color: var(--text-secondary);">Bienvenido al administrador. Seleccioná una sección del menú para continuar.</p>
+        </div>
+
+        <div id="products" class="admin-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3>Productos Activos</h3>
+                <button class="btn-primary" style="padding: 0.5rem 1.5rem" onclick="alert('Función crear abriría un modal acá.')">+ Nuevo</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Precio</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-products-list">
+                    <!-- Se llena vía JS en el mundo real, acá simulamos para WOW design -->
+                    <tr><td colspan="5" style="text-align:center;">Cargando catálogo...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <script>
+            // Simple mockup fetch for UI display
+            fetch('/api/products')
+                .then(res => res.json())
+                .then(data => {
+                    const tbody = document.getElementById('admin-products-list');
+                    if(data.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="5">No hay productos.</td></tr>';
+                    } else {
+                        tbody.innerHTML = data.map(p => `
+                            <tr>
+                                <td>${p.id}</td>
+                                <td>${p.name}</td>
+                                <td>$${p.price}</td>
+                                <td><span style="color:var(--success)">Activo</span></td>
+                                <td><button style="background:transparent; border:1px solid var(--primary); color:var(--primary); padding:0.2rem 0.5rem; border-radius:4px; cursor:pointer;">Editar</button></td>
+                            </tr>
+                        `).join('');
+                    }
+                });
+        </script>
+    </main>
+</div>
+
+</body>
+</html>

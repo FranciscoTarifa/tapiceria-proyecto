@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Admin | Luxe Tapicería</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="login-container">
+
+    <div class="contact-form" style="width: 100%; max-width: 400px;">
+        <h2 style="text-align:center; font-family:'Playfair Display', serif; color:var(--primary); margin-bottom:2rem;">LUXE ADMIN</h2>
+        
+        <div th:if="${param.error}" style="color:var(--danger); text-align:center; margin-bottom:1rem; font-size:0.9rem;">
+            Credenciales inválidas.
+        </div>
+        <div th:if="${param.logout}" style="color:var(--success); text-align:center; margin-bottom:1rem; font-size:0.9rem;">
+            Has cerrado sesión.
+        </div>
+
+        <form th:action="@{/api/auth/login}" method="post">
+            <input type="text" name="username" placeholder="Usuario" required autocomplete="off">
+            <input type="password" name="password" placeholder="Contraseña" required>
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">Ingresar</button>
+        </form>
+        <div style="text-align:center; margin-top:1.5rem;">
+            <a th:href="@{/}" style="color:var(--text-secondary); text-decoration:none; font-size:0.9rem;">&larr; Volver a la página principal</a>
+        </div>
+    </div>
+
+</body>
+</html>
